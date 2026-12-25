@@ -87,11 +87,44 @@
 
 ---
 
-## Quick Setup
+## Step-by-Step Setup Guide
 
-1. Install **`app-release.apk`** on your Android phone, grant SMS/Call/Bluetooth permissions, and start the service.
-2. Install **`Runner.ipa`** on your iPhone using AltStore, Sideloadly, or TrollStore.
-3. Open **Connection** on iOS and scan the QR code shown on your Android device to pair securely.
+### 1. Set Up Android (Sender / Bridge Server)
+1. Download and install **`app-release.apk`** on your Android phone (enable *Install unknown apps* if prompted).
+2. Open **BridgeCall** and grant the required permissions:
+   - **SMS** (read & receive messages)
+   - **Phone & Call Log** (detect incoming/outgoing calls & caller ID)
+   - **Bluetooth / Nearby Devices** (connect to your iPhone)
+   - **Notifications** (keep the background service running)
+3. *(Recommended)* Allow **Unrestricted Battery Usage** so Android doesn't kill the service in the background.
+4. Tap **Start Service** — a **QR Code** will appear on screen containing your encrypted 256-bit pairing key.
+
+### 2. Install on iPhone (iOS Receiver)
+Since `Runner.ipa` is an unsigned Release build, install it using one of these tools:
+- **Sideloadly** (Windows / macOS): Connect iPhone → drag `Runner.ipa` → enter your Apple ID → click **Start**.
+- **AltStore** (Windows / macOS): Open AltStore on iPhone → tap **+** → select `Runner.ipa`.
+- **TrollStore** (supported iOS versions): Share `Runner.ipa` directly to TrollStore to install permanently.
+
+> After installing with a free Apple ID (Sideloadly / AltStore), go to:  
+> **Settings → General → VPN & Device Management →** tap your Apple ID → **Trust**.  
+> On iOS 16+, also enable **Settings → Privacy & Security → Developer Mode**.
+
+### 3. Pair Both Devices (Secure QR Exchange)
+1. Open **BridgeCall** on your iPhone and allow **Bluetooth**, **Notifications**, and **Camera** permissions.
+2. Go to the **Connection** tab.
+3. Scan the **QR Code** displayed on your Android phone.
+4. Wait a few seconds until the status turns **Connected**. Your SMS messages, contacts, and calls will now sync securely over encrypted Bluetooth LE.
+
+### 4. Daily Usage Tips
+- **Switching SIMs:** When both SIMs are active on Android, a compact **SIM 1 / SIM 2** pill appears above the chat box and keypad.
+- **Copying OTP Codes:** Verification codes automatically show a one-tap **Copy** pill under the message bubble.
+- **Opening Links:** Tap any blue underlined URL inside an SMS bubble to open it directly in Safari.
+- **Contact History:** Tap a contact's avatar or name at the top of a chat to view their calls and messages.
+
+### Troubleshooting
+- **Not connecting?** Make sure Bluetooth is ON on both phones, the Android service is **Active**, and both devices are within range.
+- **Free Apple ID expiration?** Apps signed with a free Apple ID expire every 7 days — refresh via AltStore or re-install with Sideloadly.
+- **Calls/SMS delayed on Android?** Disable battery optimization for BridgeCall in Android Settings.
 
 ---
 
